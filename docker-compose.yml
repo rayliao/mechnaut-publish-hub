@@ -1,0 +1,18 @@
+services:
+  publish-hub:
+    build: .
+    container_name: mechnaut-publish-hub
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    environment:
+      - PORT=8090
+      - CONTENT_DIR=/content
+      - DATA_DIR=/data
+      # 建议在路由器绑好 fnOS 固定内网 IP 后取消注释下面这行，让离线二维码固定显示局域网 IP：
+      # - PUBLIC_URL=http://192.168.1.50:8090
+    volumes:
+      # 宿主机路径按 fnOS 实际存储空间路径修改；:ro 只读挂载，物理杜绝污染成片目录
+      - /vol1/1000/Mechnaut-Content/03-成片:/content:ro
+      # 状态文件独立存放（state.json）
+      - ./data:/data

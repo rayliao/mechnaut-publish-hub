@@ -1,0 +1,7 @@
+.env
+data/
+sample-content/
+node_modules/
+.DS_Store
+._*
+*.log

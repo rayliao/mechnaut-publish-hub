@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>MECHNAUT · 局域网发布台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div class="brand-text">
+            <h1>MECHNAUT</h1>
+            <p class="brand-sub">局域网发布台 · 03-成片</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="qrBtn" aria-label="显示扫码二维码">
+            <span>扫码</span>
+          </button>
+          <button type="button" class="icon-btn" id="refreshBtn" aria-label="刷新列表">
+            <span>刷新</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="filter-bar" aria-label="状态筛选">
+        <button type="button" class="filter-tab is-active" data-filter="all">
+          全部 <span class="count-badge" id="countAll">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="pending">
+          待发 <span class="count-badge" id="countPending">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="published">
+          已发 <span class="count-badge" id="countPublished">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="container" id="appMain">
+      <div class="status-banner" id="statusBanner" hidden></div>
+      <section class="card-list" id="cardList" aria-live="polite"></section>
+    </main>
+
+    <!-- 离线二维码弹窗 -->
+    <div class="modal-backdrop" id="qrModal" hidden>
+      <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+        <div class="modal-head">
+          <h2 id="qrModalTitle">手机扫码打开发布台</h2>
+          <button type="button" class="icon-btn" id="qrCloseBtn" aria-label="关闭">关闭</button>
+        </div>
+        <p class="modal-hint">手机连同一 Wi-Fi，扫码即可看片、下载、复制文案（离线生成，不连外网）</p>
+        <div class="qr-switcher" id="qrSwitcher" hidden></div>
+        <div class="qr-box" id="qrSvgWrap"></div>
+        <div class="qr-url-row">
+          <code class="qr-url" id="qrUrlText"></code>
+          <button type="button" class="btn btn-secondary btn-sm" id="qrCopyUrlBtn">复制地址</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
